@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // GANTI INI ke alamat backend kamu
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://192.168.0.11:8000/analyze-image";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Analyze() {
   const videoRef = useRef(null);
@@ -73,7 +72,7 @@ export default function Analyze() {
 
       console.log("[DEBUG] Mengirim ke:", API_URL);
 
-      const res = await fetch(API_URL, {
+      const res = await fetch(API_URL + "/analyze-image", {
         method: "POST",
         body: formData,
       });
